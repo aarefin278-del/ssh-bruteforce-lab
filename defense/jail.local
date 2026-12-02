@@ -1,0 +1,16 @@
+# /etc/fail2ban/jail.local
+# Custom override of jail.conf — survives package updates since
+# the distro-shipped jail.conf gets overwritten on upgrades.
+
+[sshd]
+enabled  = true
+port     = ssh
+filter   = sshd
+logpath  = /var/log/auth.log
+maxretry = 3
+bantime  = 600
+findtime = 600
+
+# maxretry = 3   -> ban after 3 failed password attempts
+# bantime  = 600 -> ban lasts 10 minutes
+# findtime = 600 -> count failures within a rolling 10-minute window
